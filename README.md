@@ -6,7 +6,7 @@ A single Rust binary reads Chrome/Edge/Brave/Chromium and Firefox history, write
 timeline, enforces a parent-editable hosts blocklist, and optionally syncs to Convex so you can
 read it from your phone. The agent is ~2.6 MB, uses ~5 MB of RAM, and has no runtime dependencies.
 
-- **Windows:** [download the latest build](https://github.com/BajraYeJoon/guardian-monitor/releases/latest)
+- **Windows:** [download the latest build](https://github.com/BajraYeJoon/monitor/releases/latest)
 - **Linux:** `guardian-linux-x86_64.tar.gz` on the same releases page
 - **Phone dashboard:** `web/` (React + Vite, realtime via Convex)
 - **Status:** working prototype, tested on Linux; Windows binary cross-compiled and smoke-tested
@@ -55,7 +55,7 @@ user account** (an administrator child can switch all of this off).
 
 Grab the latest release:
 
-<https://github.com/BajraYeJoon/guardian-monitor/releases/latest>
+<https://github.com/BajraYeJoon/monitor/releases/latest>
 
 | Asset | What it is |
 |---|---|
