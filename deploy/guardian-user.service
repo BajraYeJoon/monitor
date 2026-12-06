@@ -1,0 +1,11 @@
+[Unit]
+Description=Guardian parental monitor (per-user, for testing)
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/guardian run
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

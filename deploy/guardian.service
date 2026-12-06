@@ -1,0 +1,24 @@
+[Unit]
+Description=Guardian parental browsing monitor (system, anti-bypass)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/guardian --config /etc/guardian/guardian.json run
+Restart=always
+RestartSec=3
+
+# Runs as root on purpose. A standard user account cannot stop a root service, and the
+# child must not be able to edit /etc/hosts. This is the real anti-bypass property;
+# hiding the process is not.
+User=root
+NoNewPrivileges=true
+# Read-only /home so browser profiles can be read, but the child's files cannot be modified.
+ProtectHome=read-only
+ProtectSystem=full
+# The only two paths the agent may write: its journal and the hosts blocklist.
+ReadWritePaths=/var/lib/guardian /etc/hosts
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+{
+  "deviceName": "ayush-laptop",
+  "dataDir": "~/.local/share/guardian",
+  "convexUrl": "https://your-deployment.convex.site",
+  "convexKey": "same-value-as-GUARDIAN_KEY",
+  "sync": false,
+  "heartbeatSeconds": 300,
+  "collectSeconds": 60,
+  "sessionCollectSeconds": 10,
+  "sessionPollSeconds": 15,
+  "blockedDomains": [
+    "pornhub.com",
+    "xvideos.com",
+    "xnxx.com",
+    "redtube.com",
+    "onlyfans.com",
+    "roblox.com",
+    "miniclip.com"
+  ],
+  "ignoreDomains": [
+    "accounts.google.com",
+    "school-portal.example.edu"
+  ],
+  "hostsPath": "/etc/hosts",
+  "notify": true,
+  "homeDir": ""
+}

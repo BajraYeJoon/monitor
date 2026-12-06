@@ -1,0 +1,25 @@
+.tools/
+agent/target/
+node_modules/
+.env
+.env.local
+.convex/
+convex/_generated/
+web/dist/
+web/.env
+web/.env.local
+web/*.tsbuildinfo
+.next/
+guardian.json
+*.jsonl
+guardian.log
+test-data/
+session.json
+state.json
+watermarks.json
+
+# local/real configs with keys
+guardian.windows.json
+guardian.cloud.json
+cloud-data/
+dist-release/

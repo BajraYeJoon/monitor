@@ -1,0 +1,24 @@
+{
+  "deviceName": "test-linux",
+  "dataDir": "./test-data",
+  "convexUrl": "",
+  "convexKey": "",
+  "sync": false,
+  "heartbeatSeconds": 300,
+  "collectSeconds": 10,
+  "sessionCollectSeconds": 10,
+  "sessionPollSeconds": 15,
+  "blockedDomains": [
+    "pornhub.com",
+    "xvideos.com",
+    "xnxx.com",
+    "redtube.com",
+    "onlyfans.com",
+    "roblox.com",
+    "miniclip.com"
+  ],
+  "ignoreDomains": [],
+  "hostsPath": "./test-data/hosts.txt",
+  "notify": false,
+  "homeDir": ""
+}

@@ -1,0 +1,57 @@
+Guardian - Windows quick start
+==============================
+
+You need: Windows 10/11, the child's standard user account, Administrator rights
+for the first run and for the scheduled task.
+
+1. Put these files in C:\guardian
+   guardian.exe
+   guardian.windows.json.example
+   README.md (this is the full guide)
+
+2. Make the config:
+   copy guardian.windows.json.example guardian.windows.json
+   notepad guardian.windows.json
+
+   Set:
+     "convexKey"  the GUARDIAN_KEY value of your Convex deployment
+     "homeDir"    C:\\Users\\<child's Windows user name>
+
+   Leave "deviceName" as is or pick a name you recognise on the phone.
+
+3. Open PowerShell as Administrator in C:\guardian and check it works:
+
+   .\guardian.exe --config .\guardian.windows.json status
+   .\guardian.exe --config .\guardian.windows.json run --once
+
+   Expected: "collected: N total events, ..." and a log line in
+   %LOCALAPPDATA%\Guardian\guardian.log
+
+   Blocking writes C:\Windows\System32\drivers\etc\hosts, so this must be
+   elevated. Without elevation the journal still works, blocking does not.
+
+4. Start it at boot, as SYSTEM, so the child cannot stop it:
+
+   schtasks /Create /TN Guardian /SC ONSTART /RU SYSTEM /RL HIGHEST ^
+     /TR "\"C:\guardian\guardian.exe\" --config \"C:\guardian\guardian.windows.json\" run"
+
+   Check:  schtasks /Query /TN Guardian /V /FO LIST
+   Start:  schtasks /Run /TN Guardian
+
+5. Open the parent page on your phone and paste PARENT_KEY.
+   The device appears after the first heartbeat (within 5 minutes).
+
+Turning it off (parent, Administrator):
+   schtasks /End /TN Guardian
+   .\guardian.exe --config .\guardian.windows.json block clear
+   schtasks /Delete /TN Guardian /F
+
+Do not delete the task without "block clear": the hosts block stays behind.
+
+Known limits:
+- Chrome/Edge "Secure DNS" bypasses hosts blocking. Use router-level DNS
+  (NextDNS, AdGuard Home, Pi-hole) for wildcard, DoH-proof blocking.
+- Incognito/private windows are invisible to history reading.
+- A child who is an Administrator can disable any of this.
+- There is no Windows service wrapper yet; the scheduled task is the v0.1
+  equivalent. Task Manager cannot stop a SYSTEM task, but an Administrator can.

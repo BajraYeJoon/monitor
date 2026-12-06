@@ -1,0 +1,19 @@
+{
+  "deviceName": "child-laptop",
+  "sync": true,
+  "convexUrl": "https://handsome-emu-64.convex.cloud",
+  "convexKey": "PASTE_THE_GUARDIAN_KEY_FROM_.env.local",
+  "homeDir": "C:\\Users\\CHILD_WINDOWS_USER",
+  "collectSeconds": 60,
+  "sessionCollectSeconds": 10,
+  "heartbeatSeconds": 300,
+  "blockedDomains": [
+    "pornhub.com",
+    "xvideos.com",
+    "xnxx.com",
+    "redtube.com",
+    "onlyfans.com",
+    "roblox.com",
+    "miniclip.com"
+  ]
+}
